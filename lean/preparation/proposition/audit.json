@@ -1,0 +1,25 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "末步十也计入，访问位置包括零，步长中排除零。",
+      "clause": "source-claim",
+      "conclusion": "十七步无重复，包含初点的十八个累计位置也无重复。",
+      "definitions": "编号用第一坐标乘九、第二坐标乘三再加第三坐标。",
+      "dependencies": "有限列表扫描和互异性足以推出遍历全部非单位元。",
+      "hypotheses": "直积各坐标分别模二、三、三累加，从零出发。",
+      "nonvacuity": "原文逐项给出列表，可以直接按直积运算核验。",
+      "quantifiers": "固定十八元直积与一条显式十七步序列，逐步核对。",
+      "scope_and_credit": "第六页具体全长序列只说明存在性，不单独证明先手必胜。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "2fd7c31cf8b2325c4e84a5ef7c0eb9d34a819b9b46c5f432d6b79381502e42f3",
+  "repository": "lean4human/L4H-20261214-125423-F29A-GordonGameFullTerraceOfAbelianOrderEighteen",
+  "reviewer_operation": "site-review-zOLr--iLD7gfC587olM5AYQbcV9lXBTd6sXplKvgWMI",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "固定十八元直积与一条显式十七步序列，逐步核对。编号用第一坐标乘九、第二坐标乘三再加第三坐标。直积各坐标分别模二、三、三累加，从零出发。十七步无重复，包含初点的十八个累计位置也无重复。末步十也计入，访问位置包括零，步长中排除零。原文逐项给出列表，可以直接按直积运算核验。有限列表扫描和互异性足以推出遍历全部非单位元。第六页具体全长序列只说明存在性，不单独证明先手必胜。",
+  "source_digest": "0bbb8dd7f9a785e5274ac98b06056ee7d3efd554fffac54a9f3ebfe519cdb36d",
+  "target_id": "proposition"
+}

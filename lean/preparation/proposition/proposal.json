@@ -1,0 +1,75 @@
+{
+  "clauses": [
+    {
+      "excerpt": "sequencing",
+      "id": "source-claim",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  let advance : Fin 18 → Fin 18 → Fin 18 := fun a b =>\n    ⟨((a.val / 9 + b.val / 9) % 2) * 9 +\n       ((a.val / 3 % 3 + b.val / 3 % 3) % 3) * 3 + (a.val + b.val) % 3, by omega⟩\n  let steps : List (Fin 18) := [1,3,2,4,9,6,5,8,12,14,13,15,16,11,7,17,10]\n  terracePlay advance 0 steps ∧ steps.length = 17",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-30f6650ffcbb793bc9b9d3e5d0d54aa8ffd79b68",
+  "reading": {
+    "en": {
+      "contribution": "The exact steps show how the corrected game value and a longest play are related in this example.",
+      "credit": "Tong Niu, study of the Gordon game on small finite groups, first arXiv edition, December 2026.",
+      "motivation": "The exact steps show how the corrected game value and a longest play are related in this example.",
+      "statement": "Label $(a,b,c)$ in the direct product of the cyclic groups of orders two, three and three by $9a+3b+c$. The ordered steps 1, 3, 2, 4, 9, 6, 5, 8, 12, 14, 13, 15, 16, 11, 7, 17, 10 form a legal play starting at the identity and visit each nonidentity element exactly once.",
+      "title": "The displayed full directed terrace in the abelian group of order eighteen"
+    },
+    "zh": {
+      "contribution": "原文给出的确切步序说明这个例子里的校正胜负值及最长对局。",
+      "credit": "Tong Niu，关于小有限群上 Gordon 游戏的研究，二〇二六年十二月 arXiv 首版。",
+      "motivation": "原文给出的确切步序说明这个例子里的校正胜负值及最长对局。",
+      "statement": "用 $9a+3b+c$ 给二阶、三阶、三阶循环群直积中的 $(a,b,c)$ 编号。从单位元开始，按 1, 3, 2, 4, 9, 6, 5, 8, 12, 14, 13, 15, 16, 11, 7, 17, 10 的顺序走出的十七步均合法，并恰好遍历每个非单位元一次。",
+      "title": "十八阶阿贝尔群的显式完整有向台阶序列"
+    }
+  },
+  "repository": "lean4human/L4H-20261214-125423-F29A-GordonGameFullTerraceOfAbelianOrderEighteen",
+  "review_scope": {
+    "boundary_cases": "Check the original order and inclusivity of each finite range. Terminal means the next player has no legal move.",
+    "correspondence": {
+      "conclusion": "Label $(a,b,c)$ in the direct product of the cyclic groups of orders two, three and three by $9a+3b+c$. The ordered steps 1, 3, 2, 4, 9, 6, 5, 8, 12, 14, 13, 15, 16, 11, 7, 17, 10 form a legal play starting at the identity and visit each nonidentity element exactly once.",
+      "correspondence": "The exact steps show how the corrected game value and a longest play are related in this example.",
+      "definitions": "Direct-product multiplication in mixed-radix coordinates checks distinctness of positions and steps.",
+      "hypotheses": "Use the finite group with the stated order or multiplication. In the Gordon game White starts at the identity. Both the new position and the step must be unused. A player who cannot move loses.",
+      "reviewer": "site-review-zOLr--iLD7gfC587olM5AYQbcV9lXBTd6sXplKvgWMI",
+      "scope": "Page 6, Section 4.1, displayed order-eighteen terrace",
+      "source_statement": "sequencing"
+    },
+    "dependencies": "Lean and Mathlib finite sets, finite types and natural number arithmetic.",
+    "domains": "Finite groups represented by tables or explicit finite operations. Cyclic groups are additive residue groups.",
+    "nonvacuity": "The concrete groups and game starts exist for each specified order. The prime conjecture includes every prime past five.",
+    "preparer": "site-publication-30f6650ffcbb793bc9b9d3e5d0d54aa8ffd79b68",
+    "reviewer": "site-review-zOLr--iLD7gfC587olM5AYQbcV9lXBTd6sXplKvgWMI",
+    "source_sha256": "0bbb8dd7f9a785e5274ac98b06056ee7d3efd554fffac54a9f3ebfe519cdb36d",
+    "target_digest": "f20d2e9b9d13532de8cfe3b79ee762fb1d29218f7e0116e72217eb961f263ba6"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Tong Niu"
+    ],
+    "locator": "Page 6, Section 4.1, displayed order-eighteen terrace",
+    "path": "README.md",
+    "prior_credit": "Tong Niu, study of the Gordon game on small finite groups, first arXiv edition, December 2026.",
+    "revision": "30f6650ffcbb793bc9b9d3e5d0d54aa8ffd79b68",
+    "sha256": "0bbb8dd7f9a785e5274ac98b06056ee7d3efd554fffac54a9f3ebfe519cdb36d"
+  },
+  "source_digest": "0bbb8dd7f9a785e5274ac98b06056ee7d3efd554fffac54a9f3ebfe519cdb36d",
+  "sources": {
+    "README.md": {
+      "sha256": "0bbb8dd7f9a785e5274ac98b06056ee7d3efd554fffac54a9f3ebfe519cdb36d"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef terracePositions {G : Type*} (advance : G → G → G) (identity : G)\n    (steps : List G) : List G :=\n  steps.scanl advance identity\n\ndef terracePlay {G : Type*} (advance : G → G → G) (identity : G)\n    (steps : List G) : Prop :=\n  steps.Nodup ∧ identity ∉ steps ∧ (terracePositions advance identity steps).Nodup\n\ndef wishpool_target_prop : Prop :=\n  let advance : Fin 18 → Fin 18 → Fin 18 := fun a b =>\n    ⟨((a.val / 9 + b.val / 9) % 2) * 9 +\n       ((a.val / 3 % 3 + b.val / 3 % 3) % 3) * 3 + (a.val + b.val) % 3, by omega⟩\n  let steps : List (Fin 18) := [1,3,2,4,9,6,5,8,12,14,13,15,16,11,7,17,10]\n  terracePlay advance 0 steps ∧ steps.length = 17\n",
+    "state": "preparing",
+    "target_digest": "f20d2e9b9d13532de8cfe3b79ee762fb1d29218f7e0116e72217eb961f263ba6"
+  },
+  "target_id": "proposition"
+}
