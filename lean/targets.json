@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "written-result",
-      "state": "preparing",
-      "target_digest": "f20d2e9b9d13532de8cfe3b79ee762fb1d29218f7e0116e72217eb961f263ba6",
-      "source": {
-        "revision": "30f6650ffcbb793bc9b9d3e5d0d54aa8ffd79b68",
-        "path": "README.md",
-        "sha256": "0bbb8dd7f9a785e5274ac98b06056ee7d3efd554fffac54a9f3ebfe519cdb36d",
-        "authors": [
-          "Tong Niu"
-        ],
-        "locator": "Page 6, Section 4.1, displayed order-eighteen terrace",
-        "prior_credit": "Tong Niu, study of the Gordon game on small finite groups, first arXiv edition, December 2026."
-      },
       "reading": {
         "en": {
           "statement": "Label $(a,b,c)$ in the direct product of the cyclic groups of orders two, three and three by $9a+3b+c$. The ordered steps 1, 3, 2, 4, 9, 6, 5, 8, 12, 14, 13, 15, 16, 11, 7, 17, 10 form a legal play starting at the identity and visit each nonidentity element exactly once.",
@@ -35,7 +23,43 @@
           "title": "十八阶阿贝尔群的显式完整有向台阶序列",
           "value": "原文给出的确切步序说明这个例子里的校正胜负值及最长对局。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "Check the original order and inclusivity of each finite range. Terminal means the next player has no legal move.",
+        "correspondence": {
+          "conclusion": "Label $(a,b,c)$ in the direct product of the cyclic groups of orders two, three and three by $9a+3b+c$. The ordered steps 1, 3, 2, 4, 9, 6, 5, 8, 12, 14, 13, 15, 16, 11, 7, 17, 10 form a legal play starting at the identity and visit each nonidentity element exactly once.",
+          "correspondence": "The exact steps show how the corrected game value and a longest play are related in this example.",
+          "definitions": "Direct-product multiplication in mixed-radix coordinates checks distinctness of positions and steps.",
+          "hypotheses": "Use the finite group with the stated order or multiplication. In the Gordon game White starts at the identity. Both the new position and the step must be unused. A player who cannot move loses.",
+          "reviewer": "site-review-zOLr--iLD7gfC587olM5AYQbcV9lXBTd6sXplKvgWMI",
+          "scope": "Page 6, Section 4.1, displayed order-eighteen terrace",
+          "source_statement": "sequencing"
+        },
+        "dependencies": "Lean and Mathlib finite sets, finite types and natural number arithmetic.",
+        "domains": "Finite groups represented by tables or explicit finite operations. Cyclic groups are additive residue groups.",
+        "evidence": {
+          "audit_sha256": "6b4355e44f9fa9f40c4e7b95c16d423a1a6610b4c93dbf325cb807564c6493b3",
+          "owner_pull_request": 1,
+          "proposal_sha256": "2fd7c31cf8b2325c4e84a5ef7c0eb9d34a819b9b46c5f432d6b79381502e42f3"
+        },
+        "nonvacuity": "The concrete groups and game starts exist for each specified order. The prime conjecture includes every prime past five.",
+        "preparer": "site-publication-30f6650ffcbb793bc9b9d3e5d0d54aa8ffd79b68",
+        "reviewer": "site-review-zOLr--iLD7gfC587olM5AYQbcV9lXBTd6sXplKvgWMI",
+        "source_sha256": "0bbb8dd7f9a785e5274ac98b06056ee7d3efd554fffac54a9f3ebfe519cdb36d",
+        "target_digest": "f20d2e9b9d13532de8cfe3b79ee762fb1d29218f7e0116e72217eb961f263ba6"
+      },
+      "source": {
+        "authors": [
+          "Tong Niu"
+        ],
+        "locator": "Page 6, Section 4.1, displayed order-eighteen terrace",
+        "path": "README.md",
+        "prior_credit": "Tong Niu, study of the Gordon game on small finite groups, first arXiv edition, December 2026.",
+        "revision": "30f6650ffcbb793bc9b9d3e5d0d54aa8ffd79b68",
+        "sha256": "0bbb8dd7f9a785e5274ac98b06056ee7d3efd554fffac54a9f3ebfe519cdb36d"
+      },
+      "state": "ready",
+      "target_digest": "f20d2e9b9d13532de8cfe3b79ee762fb1d29218f7e0116e72217eb961f263ba6"
     }
   }
 }
