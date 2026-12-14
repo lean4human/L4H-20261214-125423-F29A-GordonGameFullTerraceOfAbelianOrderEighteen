@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261214-125423-F29A-GordonGameFullTerraceOfAbelianOrderEighteen",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "state": "preparing",
+      "target_digest": "f20d2e9b9d13532de8cfe3b79ee762fb1d29218f7e0116e72217eb961f263ba6",
+      "source": {
+        "revision": "30f6650ffcbb793bc9b9d3e5d0d54aa8ffd79b68",
+        "path": "README.md",
+        "sha256": "0bbb8dd7f9a785e5274ac98b06056ee7d3efd554fffac54a9f3ebfe519cdb36d",
+        "authors": [
+          "Tong Niu"
+        ],
+        "locator": "Page 6, Section 4.1, displayed order-eighteen terrace",
+        "prior_credit": "Tong Niu, study of the Gordon game on small finite groups, first arXiv edition, December 2026."
+      },
+      "reading": {
+        "en": {
+          "statement": "Label $(a,b,c)$ in the direct product of the cyclic groups of orders two, three and three by $9a+3b+c$. The ordered steps 1, 3, 2, 4, 9, 6, 5, 8, 12, 14, 13, 15, 16, 11, 7, 17, 10 form a legal play starting at the identity and visit each nonidentity element exactly once.",
+          "title": "The displayed full directed terrace in the abelian group of order eighteen",
+          "value": "The exact steps show how the corrected game value and a longest play are related in this example."
+        },
+        "zh": {
+          "statement": "用 $9a+3b+c$ 给二阶、三阶、三阶循环群直积中的 $(a,b,c)$ 编号。从单位元开始，按 1, 3, 2, 4, 9, 6, 5, 8, 12, 14, 13, 15, 16, 11, 7, 17, 10 的顺序走出的十七步均合法，并恰好遍历每个非单位元一次。",
+          "title": "十八阶阿贝尔群的显式完整有向台阶序列",
+          "value": "原文给出的确切步序说明这个例子里的校正胜负值及最长对局。"
+        }
+      }
+    }
+  }
 }
